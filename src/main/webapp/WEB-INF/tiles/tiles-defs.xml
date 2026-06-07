@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+        "-//Apache Software Foundation//DTD Tiles Configuration 3.0//EN"
+        "http://tiles.apache.org/dtds/tiles-config_3_0.dtd">
+<tiles-definitions>
+
+    <definition name="tiles.base" template="/WEB-INF/jsp/layoutdemo/tiles/layout.jsp">
+        <put-attribute name="layoutName" value="Tiles XML 基础布局"/>
+        <put-attribute name="header" value="/WEB-INF/jsp/layoutdemo/tiles/header.jsp"/>
+        <put-attribute name="menu" value="/WEB-INF/jsp/layoutdemo/tiles/menu.jsp"/>
+        <put-attribute name="sidebar" value="/WEB-INF/jsp/layoutdemo/tiles/sidebar.jsp"/>
+        <put-attribute name="footer" value="/WEB-INF/jsp/layoutdemo/tiles/footer.jsp"/>
+        <put-attribute name="pageCss" value="/WEB-INF/jsp/layoutdemo/tiles/page-css.jsp"/>
+        <put-attribute name="pageScript" value="/WEB-INF/jsp/layoutdemo/tiles/page-script.jsp"/>
+        <put-list-attribute name="layoutSteps">
+            <add-attribute value="Controller 返回 Tiles definition 名称"/>
+            <add-attribute value="Tiles XML 找到 template 和 attribute"/>
+            <add-attribute value="layout.jsp 插入 header/menu/body/footer"/>
+        </put-list-attribute>
+        <put-list-attribute name="sidebarLinks">
+            <add-attribute value="XML 中的 sidebarLinks"/>
+            <add-attribute value="Model 中的 products"/>
+            <add-attribute value="Preparer 中的提示语"/>
+        </put-list-attribute>
+    </definition>
+
+    <definition name="tiles.products.dashboard"
+                extends="tiles.base"
+                preparer="productDashboardTilesPreparer">
+        <put-attribute name="title" value="Tiles 商品看板"/>
+        <put-attribute name="breadcrumbText" value="首页 / Tiles / 商品看板"/>
+        <put-attribute name="sectionTitle" value="XML 中传入 body JSP 的 sectionTitle"/>
+        <put-attribute name="body" value="/WEB-INF/jsp/layoutdemo/tiles/products.jsp"/>
+        <put-list-attribute name="tileBreadcrumbs">
+            <add-attribute value="首页"/>
+            <add-attribute value="布局迁移"/>
+            <add-attribute value="Tiles 商品看板"/>
+        </put-list-attribute>
+    </definition>
+
+    <definition name="tiles.inline.note" template="/WEB-INF/jsp/layoutdemo/tiles/inline-note.jsp">
+        <put-attribute name="noteTitle" value="默认提示"/>
+        <put-attribute name="noteBody" value="这个默认值可以在 JSP 中通过 tiles:putAttribute 覆盖。"/>
+    </definition>
+
+</tiles-definitions>

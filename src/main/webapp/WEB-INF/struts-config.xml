@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 1.3//EN"
+        "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+    <!--
+        form-beans 声明"表单对象"。
+        name 是配置里的别名，type 是 Java 类的完整包名。
+    -->
+    <form-beans>
+        <form-bean
+                name="loginForm"
+                type="com.example.strutsdemo.web.form.LoginForm"/>
+        <form-bean
+                name="registerForm"
+                type="com.example.strutsdemo.web.form.RegisterForm"/>
+    </form-beans>
+
+    <!--
+        action-mappings 声明 URL 和 Action 的关系。
+        /login 对应浏览器里的 login.do，因为 web.xml 已经把 *.do 交给 Struts1。
+    -->
+    <action-mappings>
+        <action
+                path="/login"
+                type="com.example.strutsdemo.web.action.LoginAction"
+                name="loginForm"
+                scope="request"
+                validate="false"
+                input="/index.jsp">
+            <forward name="success" path="/success.jsp"/>
+            <forward name="error" path="/error.jsp"/>
+        </action>
+
+        <!--
+            /register 对应 register.do。
+            validate="true" 表示 Struts1 会先调用 RegisterForm.validate()，
+            校验失败时自动转回 input 页面（register.jsp）。
+        -->
+        <action
+                path="/register"
+                type="com.example.strutsdemo.web.action.RegisterAction"
+                name="registerForm"
+                scope="request"
+                validate="false"
+                input="/register.jsp">
+            <forward name="success" path="/success.jsp"/>
+            <forward name="input" path="/register.jsp"/>
+        </action>
+
+        <!-- /userList 不需要表单，直接查询用户列表。 -->
+        <action
+                path="/userList"
+                type="com.example.strutsdemo.web.action.UserListAction"
+                scope="request"
+                validate="false">
+            <forward name="success" path="/userList.jsp"/>
+        </action>
+    </action-mappings>
+
+    <!-- 消息资源文件，用于表单校验的错误提示。 -->
+    <message-resources parameter="MessageResources"/>
+</struts-config>
